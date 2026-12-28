@@ -1,0 +1,117 @@
+---
+import type { Textos } from '../../textos';
+
+interface Props {
+  textos: Textos;
+}
+
+const { comoFunciona: t } = Astro.props.textos;
+---
+
+<section id="como-funciona" aria-labelledby="titulo-como-funciona" class="bg-branco">
+  <div class="faixa py-16 lg:py-24">
+    <h2 id="titulo-como-funciona" class="text-[clamp(2rem,1.5rem+2vw,3.25rem)]">{t.titulo}</h2>
+
+    <ol class="etapas mt-12 lg:mt-16">
+      {
+        t.etapas.map((etapa, i) => (
+          <li class="etapa">
+            <span class="arco font-titulo text-3xl font-semibold text-verde" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              <h3 class="text-xl">{etapa.titulo}</h3>
+              <p class="mt-2">{etapa.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* Cada etapa fica sob um arco do "m" do logo. A última termina no ponto amarelo. */
+  .etapa {
+    --traco: 0.625rem;
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1.25rem;
+    padding-bottom: 2rem;
+    position: relative;
+  }
+
+  .arco {
+    display: grid;
+    place-items: end center;
+    height: 4.75rem;
+    border: var(--traco) solid var(--color-verde);
+    border-bottom: 0;
+    border-radius: 2.25rem 2.25rem 0 0;
+    line-height: 1.3;
+  }
+
+  /* No celular, a linha desce de um arco para o próximo. */
+  .etapa:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 4.5rem;
+    bottom: -0.5rem;
+    left: 0;
+    width: var(--traco);
+    background: var(--color-verde);
+  }
+
+  .etapa:last-child {
+    padding-bottom: 0;
+  }
+
+  .etapa:last-child::after {
+    content: '';
+    position: absolute;
+    top: 5.5rem;
+    left: 3.6875rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--color-amarelo);
+  }
+
+  @media (width >= 64rem) {
+    .etapas {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding-right: 2.5rem;
+    }
+
+    .etapa {
+      --traco: 0.875rem;
+      display: block;
+      padding-bottom: 0;
+    }
+
+    .arco {
+      height: 8.5rem;
+      margin-right: calc(var(--traco) * -1);
+      margin-bottom: 1.75rem;
+      border-radius: 999px 999px 0 0;
+      font-size: 2.75rem;
+    }
+
+    .etapa:not(:last-child)::before {
+      content: none;
+    }
+
+    .etapa:last-child::after {
+      top: 7.125rem;
+      right: -2.75rem;
+      left: auto;
+      width: 1.375rem;
+      height: 1.375rem;
+    }
+
+    .etapa > div {
+      padding-right: 1.5rem;
+    }
+  }
+</style>

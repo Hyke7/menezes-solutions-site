@@ -1,0 +1,42 @@
+---
+import { empresa } from '../../data/site';
+import type { Textos } from '../../textos';
+import BotaoWhatsApp from '../BotaoWhatsApp.astro';
+
+interface Props {
+  textos: Textos;
+}
+
+const { contato: t, mensagemGeral } = Astro.props.textos;
+const linkEmail = `mailto:${empresa.email}?subject=${encodeURIComponent(t.assuntoEmail)}`;
+---
+
+<section id="contato" aria-labelledby="titulo-contato" class="fundo-escuro overflow-hidden bg-verde">
+  <div class="faixa relative py-20 lg:py-28">
+    <svg
+      viewBox="5 5 112 112"
+      class="absolute right-10 -bottom-20 hidden size-[30rem] lg:block"
+      aria-hidden="true"
+    >
+      <path
+        d="M20 130V44a20 20 0 0 1 40 0V130M60 44a20 20 0 0 1 40 0V130"
+        fill="none"
+        class="stroke-papel/10"
+        stroke-width="16"></path>
+    </svg>
+    <div class="relative">
+      <h2 id="titulo-contato" class="max-w-[14ch] text-[clamp(2.25rem,1.5rem+3.2vw,4rem)]">{t.titulo}</h2>
+      <p class="mt-6 max-w-[34rem] text-xl">{t.texto}</p>
+      <BotaoWhatsApp mensagem={mensagemGeral} class="mt-8 max-sm:w-full">{t.botao}</BotaoWhatsApp>
+      <p class="mt-6">
+        {t.email}{' '}
+        <a
+          href={linkEmail}
+          class="inline-block font-bold underline decoration-amarelo decoration-2 underline-offset-4"
+        >
+          {empresa.email}
+        </a>
+      </p>
+    </div>
+  </div>
+</section>

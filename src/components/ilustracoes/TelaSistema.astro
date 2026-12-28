@@ -1,0 +1,75 @@
+---
+// Ilustração de Sistemas: a tela de um sistema fictício.
+import type { Textos } from '../../textos';
+
+interface Props {
+  textos: Textos['ilustracoes'];
+}
+
+const { textos } = Astro.props;
+const { painel } = textos;
+const semanas = [38, 52, 46, 70, 62, 88];
+---
+
+<figure>
+  <div role="img" aria-label={textos.sistema}>
+    <div
+      aria-hidden="true"
+      class="flex overflow-hidden rounded-2xl bg-papel text-[0.9375rem] leading-tight text-texto"
+    >
+      <ul class="hidden w-36 shrink-0 space-y-1 border-r border-linha p-4 pt-6 sm:block">
+        {
+          painel.menu.map((item) => (
+            <li
+              class:list={[
+                'rounded-lg px-3 py-2',
+                item === painel.titulo && 'bg-verde font-semibold text-papel',
+              ]}
+            >
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="min-w-0 grow p-5 sm:p-7">
+        <p class="font-titulo text-xl font-semibold text-marinho">{painel.titulo}</p>
+        <div class="mt-5 rounded-xl bg-branco p-4">
+          <p>{painel.resumo}</p>
+          <div class="mt-4 flex h-24 items-end gap-2 sm:gap-3">
+            {
+              semanas.map((altura, i) => (
+                <span
+                  class:list={[
+                    'grow rounded-t-full',
+                    i === semanas.length - 1 ? 'bg-amarelo' : 'bg-verde',
+                  ]}
+                  style={`height: ${altura}%`}
+                />
+              ))
+            }
+          </div>
+        </div>
+        <ul class="mt-3">
+          {
+            painel.linhas.map((linha) => (
+              <li class="flex items-center gap-3 border-b border-linha py-3.5 last:border-0 last:pb-0">
+                <span class="mr-auto font-semibold text-marinho">{linha.cliente}</span>
+                <span class="hidden md:inline lg:hidden xl:inline">{linha.pedido}</span>
+                <span class="flex w-32 items-center gap-2">
+                  <span
+                    class:list={[
+                      'size-2.5 shrink-0 rounded-full border-2 border-verde',
+                      linha.pronto && 'bg-verde',
+                    ]}
+                  />
+                  {linha.situacao}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+  <figcaption class="mt-3 text-[0.9375rem]">{textos.legenda}</figcaption>
+</figure>

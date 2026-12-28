@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+/* As duas fontes ficam no próprio projeto, sem depender de outro serviço. */
+@font-face {
+  font-family: 'Sora';
+  src: url('../assets/fonts/sora.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('../assets/fonts/source-sans-3.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+/* Cores e fontes da marca. Mude aqui e a página inteira acompanha. */
+@theme {
+  --color-*: initial;
+  --color-verde: #0f3d3e;
+  --color-marinho: #14213d;
+  --color-papel: #f6f4ee;
+  --color-amarelo: #f5b700;
+  --color-branco: #ffffff;
+  /* Tons derivados das cores da marca */
+  --color-texto: color-mix(in srgb, var(--color-marinho) 85%, var(--color-papel));
+  --color-linha: color-mix(in srgb, var(--color-marinho) 16%, var(--color-papel));
+
+  --font-titulo: 'Sora', system-ui, sans-serif;
+  --font-corpo: 'Source Sans 3', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Evita que o cabeçalho fixo cubra o título ao clicar em um link. */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background: var(--color-papel);
+    color: var(--color-texto);
+    font-family: var(--font-corpo);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-marinho);
+    font-family: var(--font-titulo);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-marinho);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Sobre fundo escuro, o contorno do teclado muda para amarelo. */
+  .fundo-escuro {
+    color: var(--color-papel);
+  }
+
+  .fundo-escuro :is(h1, h2, h3) {
+    color: inherit;
+  }
+
+  .fundo-escuro :focus-visible {
+    outline-color: var(--color-amarelo);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* Largura máxima e respiro lateral, iguais em todas as seções. */
+@utility faixa {
+  margin-inline: auto;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}

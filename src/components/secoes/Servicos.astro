@@ -1,0 +1,88 @@
+---
+import { servicos } from '../../data/site';
+import type { Idioma, Textos } from '../../textos';
+import FluxoAutomacao from '../ilustracoes/FluxoAutomacao.astro';
+import PaginasLigadas from '../ilustracoes/PaginasLigadas.astro';
+import PaginaUnica from '../ilustracoes/PaginaUnica.astro';
+import TelaSistema from '../ilustracoes/TelaSistema.astro';
+import Servico from '../Servico.astro';
+
+interface Props {
+  textos: Textos;
+  idioma: Idioma;
+}
+
+const { textos, idioma } = Astro.props;
+const { servicos: t, ilustracoes } = textos;
+
+const doFormato = (formato: string) => servicos.filter((servico) => servico.formato === formato);
+const comparados = doFormato('comparacao');
+const simples = doFormato('simples');
+---
+
+<section id="servicos" aria-labelledby="titulo-servicos">
+  <div class="faixa pb-10 md:pb-14">
+    <h2
+      id="titulo-servicos"
+      class="border-t-3 border-marinho pt-8 text-[clamp(2rem,1.5rem+2vw,3.25rem)]"
+    >
+      {t.titulo}
+    </h2>
+  </div>
+
+  {
+    doFormato('destaque').map((servico) => (
+      <div id={servico.id} class="fundo-escuro bg-verde">
+        <div class="faixa grid items-center gap-12 py-16 lg:grid-cols-[1fr_1.25fr] lg:gap-16 lg:py-24">
+          <Servico servico={servico.textos[idioma]} rotuloParaQuem={t.paraQuem} />
+          {servico.ilustracao === 'sistema' && <TelaSistema textos={ilustracoes} />}
+        </div>
+      </div>
+    ))
+  }
+
+  {
+    comparados.length > 0 && (
+      <div class="faixa grid gap-14 py-16 md:grid-cols-2 md:gap-x-12 lg:gap-x-20 lg:py-24">
+        {comparados.map((servico, i) => (
+          <>
+            <div id={servico.id}>
+              <div class="mb-8 max-w-[30rem]">
+                {servico.ilustracao === 'landing' && <PaginaUnica descricao={ilustracoes.landing} />}
+                {servico.ilustracao === 'site' && <PaginasLigadas descricao={ilustracoes.site} />}
+              </div>
+              <Servico servico={servico.textos[idioma]} rotuloParaQuem={t.paraQuem} />
+            </div>
+            {i === 0 && (
+              <div class="border-y-3 border-verde py-7 md:order-last md:col-span-2 md:grid md:grid-cols-2 md:items-baseline md:gap-x-12 lg:gap-x-20">
+                <h3 class="text-2xl">{t.comparacao.titulo}</h3>
+                <p class="mt-3 md:mt-0">{t.comparacao.texto}</p>
+              </div>
+            )}
+          </>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    doFormato('fluxo').map((servico) => (
+      <div id={servico.id} class="faixa grid gap-12 pb-20 lg:pb-28">
+        <Servico servico={servico.textos[idioma]} rotuloParaQuem={t.paraQuem} />
+        {servico.ilustracao === 'automacao' && <FluxoAutomacao textos={ilustracoes} />}
+      </div>
+    ))
+  }
+
+  {
+    simples.length > 0 && (
+      <div class="faixa grid gap-14 pb-20 md:grid-cols-2 md:gap-x-12 lg:gap-x-20 lg:pb-28">
+        {simples.map((servico) => (
+          <div id={servico.id}>
+            <Servico servico={servico.textos[idioma]} rotuloParaQuem={t.paraQuem} />
+          </div>
+        ))}
+      </div>
+    )
+  }
+</section>

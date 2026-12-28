@@ -1,0 +1,67 @@
+---
+// Estrutura comum da página: título, descrição, prévia do link e dados para o Google.
+import '../styles/global.css';
+import fonteTitulo from '../assets/fonts/sora.woff2?url';
+import fonteCorpo from '../assets/fonts/source-sans-3.woff2?url';
+import { arquivo, empresa } from '../data/site';
+import { textos, type Idioma } from '../textos';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const { seo } = textos[idioma];
+
+const endereco = new URL(Astro.url.pathname, Astro.site).href;
+const imagem = new URL('og.png', empresa.endereco).href;
+
+const organizacao = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: empresa.nome,
+  url: empresa.endereco,
+  logo: new URL('logo.svg', empresa.endereco).href,
+  description: seo.descricao,
+  // O contato só vai para o Google quando houver um número real.
+  ...(empresa.whatsapp.numero && {
+    email: empresa.email,
+    telephone: `+${empresa.whatsapp.numero}`,
+  }),
+  ...(empresa.redes.length > 0 && { sameAs: empresa.redes.map((rede) => rede.url) }),
+};
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.titulo}</title>
+    <meta name="description" content={seo.descricao} />
+    <link rel="canonical" href={endereco} />
+    <link rel="icon" href={arquivo('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={arquivo('sitemap.xml')} />
+    <meta name="theme-color" content="#0f3d3e" />
+
+    <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fonteCorpo} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={empresa.nome} />
+    <meta property="og:locale" content={idioma.replace('-', '_')} />
+    <meta property="og:title" content={seo.titulo} />
+    <meta property="og:description" content={seo.descricao} />
+    <meta property="og:url" content={endereco} />
+    <meta property="og:image" content={imagem} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={seo.imagem} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organizacao)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

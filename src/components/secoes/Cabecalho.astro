@@ -1,0 +1,94 @@
+---
+import { arquivo } from '../../data/site';
+import type { Textos } from '../../textos';
+import BotaoWhatsApp from '../BotaoWhatsApp.astro';
+
+interface Props {
+  textos: Textos;
+}
+
+const { cabecalho, mensagemGeral } = Astro.props.textos;
+---
+
+<a
+  href="#conteudo"
+  class="fixed top-3 left-3 z-20 -translate-y-24 opacity-0 rounded-full bg-marinho px-5 py-3 font-bold text-papel focus:translate-y-0 focus:opacity-100"
+>
+  {cabecalho.pularParaConteudo}
+</a>
+
+<header class="sticky top-0 z-10 border-b border-linha bg-papel">
+  <div class="faixa flex h-18 items-center gap-3 md:gap-8">
+    <a href="#" class="mr-auto shrink-0" aria-label={cabecalho.inicio}>
+      <img src={arquivo('icone.svg')} alt="" width="40" height="40" class="min-[22rem]:hidden" />
+      <img
+        src={arquivo('logo.svg')}
+        alt=""
+        width="454"
+        height="115"
+        class="hidden h-8 w-auto min-[22rem]:block md:h-10"
+      />
+    </a>
+
+    <nav aria-label={cabecalho.navegacao} class="hidden lg:block">
+      <ul class="flex gap-7 text-[1.0625rem] font-semibold">
+        {
+          cabecalho.links.map((link) => (
+            <li>
+              <a
+                href={link.destino}
+                class="inline-block py-2 decoration-amarelo decoration-3 underline-offset-8 hover:underline"
+              >
+                {link.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <BotaoWhatsApp mensagem={mensagemGeral} tamanho="pequeno">{cabecalho.botao}</BotaoWhatsApp>
+
+    <button
+      type="button"
+      popovertarget="menu"
+      aria-label={cabecalho.menu}
+      class="-mr-2 grid size-11 shrink-0 cursor-pointer place-items-center text-marinho lg:hidden"
+    >
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <path
+          d="M3 7h20M3 13h20M3 19h12"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<nav
+  id="menu"
+  popover
+  aria-label={cabecalho.navegacao}
+  class="inset-x-0 top-18 bottom-auto m-0 w-full max-w-none border-b border-linha bg-papel text-texto lg:hidden!"
+>
+  <ul class="faixa divide-y divide-linha py-2 font-titulo text-xl font-semibold text-marinho">
+    {
+      cabecalho.links.map((link) => (
+        <li>
+          <a href={link.destino} class="block py-4">
+            {link.texto}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  // O navegador já abre e fecha o menu sozinho. Falta só fechar ao escolher uma seção.
+  const menu = document.getElementById('menu');
+  menu?.addEventListener('click', (evento) => {
+    if ((evento.target as Element).closest('a')) menu.hidePopover();
+  });
+</script>

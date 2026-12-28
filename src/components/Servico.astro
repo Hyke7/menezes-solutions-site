@@ -1,0 +1,25 @@
+---
+// Textos e botão de um serviço. A ilustração e a posição ficam com a seção.
+import type { TextosServico } from '../data/site';
+import BotaoWhatsApp from './BotaoWhatsApp.astro';
+
+interface Props {
+  servico: TextosServico;
+  rotuloParaQuem: string;
+}
+
+const { servico, rotuloParaQuem } = Astro.props;
+---
+
+<div class="flex flex-col items-start">
+  <h3 class="text-[clamp(1.625rem,1.3rem+1.3vw,2.25rem)]">
+    <span class="mb-3 flex items-center gap-2.5 text-lg tracking-normal">
+      <span class="size-2.5 rounded-full bg-amarelo" aria-hidden="true"></span>
+      {servico.nome}
+    </span>
+    {' '}{servico.titulo}
+  </h3>
+  <p class="mt-4 max-w-[36rem]">{servico.descricao}</p>
+  <p class="mt-3 max-w-[36rem]"><strong class="font-bold">{rotuloParaQuem}</strong> {servico.paraQuem}</p>
+  <BotaoWhatsApp mensagem={servico.mensagem} class="mt-6 max-sm:w-full">{servico.botao}</BotaoWhatsApp>
+</div>

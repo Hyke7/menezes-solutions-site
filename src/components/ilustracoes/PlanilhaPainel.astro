@@ -1,0 +1,73 @@
+---
+// Ilustração da abertura: a planilha bagunçada vira um painel organizado.
+import type { Textos } from '../../textos';
+
+interface Props {
+  textos: Textos['ilustracoes'];
+}
+
+const { textos } = Astro.props;
+
+// Em qual célula da planilha (3 colunas por 6 linhas) cai cada anotação.
+const celulas = [0, 3, 6, 4, 2, 7];
+---
+
+<figure class="mx-auto w-full max-w-[34rem]">
+  <div role="img" aria-label={textos.abertura}>
+    <div aria-hidden="true" class="relative pb-4">
+      <div class="planilha grid w-[82%] grid-cols-3 border-t border-l border-linha bg-branco text-[0.8125rem] sm:text-[0.9375rem]">
+        {
+          Array.from({ length: 18 }, (_, i) => (
+            <span class="flex h-11 items-center overflow-hidden border-r border-b border-linha px-2 leading-tight sm:h-13 sm:px-3">
+              {textos.planilha[celulas.indexOf(i)]}
+            </span>
+          ))
+        }
+      </div>
+
+      <div class="fundo-escuro relative -mt-40 ml-auto w-[86%] rounded-t-[4.5rem] rounded-b-2xl bg-verde px-6 pt-9 pb-6 sm:-mt-48 sm:px-8 sm:pt-11 sm:pb-8">
+        <p class="px-3 font-titulo text-xl font-semibold">{textos.painel.titulo}</p>
+        <ul class="mt-4">
+          {
+            textos.painel.linhas.map((linha, i) => (
+              <li
+                class="linha-painel flex items-center gap-3 border-t border-papel/25 py-3 text-[0.9375rem] leading-tight sm:text-base"
+                style={`--ordem: ${i}`}
+              >
+                <span
+                  class:list={[
+                    'size-3 shrink-0 rounded-full border-2 border-amarelo',
+                    linha.pronto && 'bg-amarelo',
+                  ]}
+                />
+                <span class="mr-auto font-semibold">{linha.pedido}</span>
+                <span>{linha.situacao}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+  <figcaption class="text-right text-[0.9375rem]">{textos.legenda}</figcaption>
+</figure>
+
+<style>
+  .planilha {
+    rotate: -4deg;
+  }
+
+  /* As linhas saem tortas da planilha e se alinham no painel, uma única vez. */
+  .linha-painel {
+    animation: organizar 700ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(250ms + var(--ordem) * 160ms);
+  }
+
+  @keyframes organizar {
+    from {
+      opacity: 0;
+      rotate: -4deg;
+      translate: -3.5rem -2rem;
+    }
+  }
+</style>

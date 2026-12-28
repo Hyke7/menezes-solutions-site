@@ -1,0 +1,55 @@
+---
+// Ilustração de Automações: três tarefas em sequência, sem trabalho manual.
+import type { Textos } from '../../textos';
+
+interface Props {
+  textos: Textos['ilustracoes'];
+}
+
+const { textos } = Astro.props;
+
+const desenhos = [
+  // Caixa de entrada
+  'M8 26h9l4 6h14l4-6h9M8 26l7-16h26l7 16v18H8z',
+  // Tabela
+  'M8 12h40v32H8zM8 23h40M8 33.500h40M22 23v21',
+  // Balão de mensagem
+  'M8 11h40v27H28l-10 9v-9H8zM18 21h20M18 28h12',
+];
+---
+
+<div role="img" aria-label={textos.automacao}>
+  <ol aria-hidden="true" class="flex flex-col md:flex-row">
+    {
+      textos.fluxo.map((etapa, i) => (
+        <li class="contents">
+          <span class="flex items-center gap-4 rounded-2xl border-3 border-verde bg-branco p-4 font-titulo text-[1.0625rem] font-semibold leading-tight text-marinho md:grow md:basis-0 md:flex-col md:items-start md:gap-6 md:p-6 lg:text-xl">
+            <svg viewBox="0 0 56 56" class="size-12 shrink-0 md:size-14">
+              <path
+                d={desenhos[i]}
+                fill="none"
+                class="stroke-verde"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+            </svg>
+            {etapa}
+          </span>
+          <span class="ml-10 h-8 w-[3px] shrink-0 bg-verde md:ml-0 md:self-center md:h-[3px] md:w-8 lg:w-14" />
+        </li>
+      ))
+    }
+    <li class="ml-[1.4rem] grid size-10 shrink-0 place-items-center rounded-full bg-amarelo md:ml-0 md:self-center md:size-14">
+      <svg viewBox="0 0 24 24" class="size-6 md:size-8">
+        <path
+          d="m5 12.500 4.500 4.500L19 7.500"
+          fill="none"
+          class="stroke-marinho"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+    </li>
+  </ol>
+</div>

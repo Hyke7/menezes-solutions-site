@@ -1,0 +1,23 @@
+---
+import type { Textos } from '../../textos';
+import BotaoWhatsApp from '../BotaoWhatsApp.astro';
+import PlanilhaPainel from '../ilustracoes/PlanilhaPainel.astro';
+
+interface Props {
+  textos: Textos;
+}
+
+const { abertura, ilustracoes, mensagemGeral } = Astro.props.textos;
+---
+
+<section class="overflow-hidden">
+  <div class="faixa grid items-center gap-14 py-14 md:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:py-24">
+    <div>
+      <h1 class="text-[clamp(2.125rem,1.35rem+3.1vw,3.625rem)] leading-[1.08]!">{abertura.titulo}</h1>
+      <p class="mt-6 max-w-[34rem] text-xl">{abertura.apoio}</p>
+      <BotaoWhatsApp mensagem={mensagemGeral} class="mt-8 max-sm:w-full">{abertura.botao}</BotaoWhatsApp>
+      <p class="mt-4 text-base">{abertura.prazo}</p>
+    </div>
+    <PlanilhaPainel textos={ilustracoes} />
+  </div>
+</section>

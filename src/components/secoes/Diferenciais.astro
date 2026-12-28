@@ -1,0 +1,36 @@
+---
+import type { Textos } from '../../textos';
+
+interface Props {
+  textos: Textos;
+}
+
+const { diferenciais: t } = Astro.props.textos;
+const [principal, ...outros] = t.itens;
+---
+
+<section id="diferenciais" aria-labelledby="titulo-diferenciais">
+  <div class="faixa py-16 lg:py-24">
+    <h2 id="titulo-diferenciais" class="text-[clamp(2rem,1.5rem+2vw,3.25rem)]">{t.titulo}</h2>
+
+    <div class="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+      <div
+        class="fundo-escuro flex flex-col justify-end rounded-t-[5rem] rounded-b-2xl bg-verde px-7 pt-20 pb-9 md:rounded-t-[10rem] md:px-14 md:pt-28 md:pb-14"
+      >
+        <h3 class="max-w-[14ch] text-[clamp(2rem,1.4rem+2.5vw,3.25rem)]">{principal.titulo}</h3>
+        <p class="mt-5 max-w-[32rem] text-xl">{principal.texto}</p>
+      </div>
+
+      <div class="flex flex-col justify-end gap-9">
+        {
+          outros.map((item) => (
+            <div class="border-t-3 border-marinho pt-6">
+              <h3 class="text-2xl">{item.titulo}</h3>
+              <p class="mt-3">{item.texto}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

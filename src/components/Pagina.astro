@@ -1,0 +1,33 @@
+---
+// Junta todas as seções, na ordem em que aparecem. Cada idioma usa esta mesma página.
+import Base from '../layouts/Base.astro';
+import { textos, type Idioma } from '../textos';
+import Cabecalho from './secoes/Cabecalho.astro';
+import Abertura from './secoes/Abertura.astro';
+import Servicos from './secoes/Servicos.astro';
+import ComoFunciona from './secoes/ComoFunciona.astro';
+import Diferenciais from './secoes/Diferenciais.astro';
+import Perguntas from './secoes/Perguntas.astro';
+import Contato from './secoes/Contato.astro';
+import Rodape from './secoes/Rodape.astro';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = textos[idioma];
+---
+
+<Base idioma={idioma}>
+  <Cabecalho textos={t} />
+  <main id="conteudo" tabindex="-1" class="outline-none">
+    <Abertura textos={t} />
+    <Servicos textos={t} idioma={idioma} />
+    <ComoFunciona textos={t} />
+    <Diferenciais textos={t} />
+    <Perguntas textos={t} />
+    <Contato textos={t} />
+  </main>
+  <Rodape textos={t} />
+</Base>

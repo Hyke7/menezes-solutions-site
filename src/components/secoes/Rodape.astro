@@ -1,0 +1,54 @@
+---
+import { arquivo, empresa, linkWhatsApp } from '../../data/site';
+import type { Textos } from '../../textos';
+
+interface Props {
+  textos: Textos;
+}
+
+const { rodape: t, mensagemGeral } = Astro.props.textos;
+// O ano é o do último build do site.
+const ano = new Date().getFullYear();
+const link = 'inline-block py-1 underline decoration-papel/50 underline-offset-4 hover:decoration-amarelo';
+---
+
+<footer class="fundo-escuro bg-marinho">
+  <div class="faixa grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <img
+        src={arquivo('logo-fundo-escuro.svg')}
+        alt={empresa.nome}
+        width="454"
+        height="115"
+        loading="lazy"
+        class="h-11 w-auto"
+      />
+      <p class="mt-5 max-w-[24rem]">{t.texto}</p>
+    </div>
+    <div>
+      <p>{t.whatsapp}</p>
+      <a href={linkWhatsApp(mensagemGeral)} class={link}>{empresa.whatsapp.exibicao}</a>
+      <p class="mt-4">{t.email}</p>
+      <a href={`mailto:${empresa.email}`} class={link}>{empresa.email}</a>
+    </div>
+    {
+      empresa.redes.length > 0 && (
+        <div>
+          <p>{t.redes}</p>
+          <ul>
+            {empresa.redes.map((rede) => (
+              <li>
+                <a href={rede.url} class={link}>
+                  {rede.nome}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+  <div class="faixa pb-8 text-base">
+    <p class="border-t border-papel/25 pt-6">© {ano} {empresa.nome}. {t.aviso}</p>
+  </div>
+</footer>

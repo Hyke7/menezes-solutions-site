@@ -1,0 +1,43 @@
+---
+import type { Textos } from '../../textos';
+
+interface Props {
+  textos: Textos;
+}
+
+const { perguntas: t } = Astro.props.textos;
+---
+
+<section id="perguntas" aria-labelledby="titulo-perguntas">
+  <div class="faixa grid gap-10 pb-20 lg:grid-cols-[1fr_1.7fr] lg:gap-16 lg:pb-28">
+    <h2 id="titulo-perguntas" class="text-[clamp(2rem,1.5rem+2vw,3.25rem)]">{t.titulo}</h2>
+
+    <div class="border-t border-linha">
+      {
+        t.itens.map((item) => (
+          <details class="group border-b border-linha">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-titulo text-lg leading-snug font-semibold text-marinho [&::-webkit-details-marker]:hidden">
+              {item.pergunta}
+              <svg viewBox="0 0 24 24" class="size-6 shrink-0" aria-hidden="true">
+                <path
+                  d="M4 12h16"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M12 4v16"
+                  class="group-open:hidden"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </summary>
+            <p class="max-w-[40rem] pb-6">{item.resposta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -44,25 +44,20 @@ export const ptBR = {
     },
   },
 
-  ilustracoes: {
+  imagens: {
     legenda: 'Ilustração com dados fictícios.',
-    abertura: 'Uma planilha desorganizada se transforma em um painel de pedidos organizado.',
-    sistema: 'Tela de um sistema fictício com menu, resumo e lista de pedidos.',
-    landing: 'Uma página longa e única, com um botão de contato no final.',
-    site: 'Uma página inicial ligada a três outras páginas.',
-    automacao: 'Um pedido recebido, com os dados registrados e o aviso enviado em sequência.',
-    planilha: ['cliente??', 'ver depois', 'pago?', 'copiar aqui', 'versão final 2', '#REF!'],
-    painel: {
-      titulo: 'Pedidos',
-      menu: ['Clientes', 'Pedidos', 'Tarefas', 'Relatórios'],
-      resumo: 'Pedidos por semana',
-      linhas: [
-        { cliente: 'Cliente Exemplo A', pedido: 'Pedido 001', situacao: 'Entregue', pronto: true },
-        { cliente: 'Cliente Exemplo B', pedido: 'Pedido 002', situacao: 'Em andamento', pronto: false },
-        { cliente: 'Cliente Exemplo C', pedido: 'Pedido 003', situacao: 'Entregue', pronto: true },
-      ],
+    // Descrições lidas por leitores de tela e pelo Google.
+    descricoes: {
+      hero: 'Computador com painel de pedidos, celular com aplicativo de atendimento e quadro de automações, em uma mesa de trabalho.',
+      sistemas:
+        'Monitor com um sistema de gestão de pedidos e tablet com um CRM, que mostra a lista de clientes.',
+      'landing-pages':
+        'Notebook e celular com a landing page de um estúdio de arquitetura fictício, com botão para solicitar orçamento.',
+      sites:
+        'Monitor com a página inicial de um site institucional, ao lado das páginas Sobre nós e Serviços.',
+      automacoes:
+        'Três painéis conectados em sequência: pedido recebido, dados registrados e aviso enviado.',
     },
-    fluxo: ['Pedido recebido', 'Dados registrados', 'Aviso enviado'],
   },
 
   comoFunciona: {

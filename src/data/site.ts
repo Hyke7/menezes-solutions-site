@@ -31,17 +31,20 @@ export interface TextosServico {
   mensagem: string;
 }
 
+/** Imagens dos serviços, guardadas em src/assets/imagens. */
+export type NomeImagem = 'sistemas' | 'landing-pages' | 'sites' | 'automacoes';
+
 export interface Servico {
   id: string;
   /**
    * Como o serviço aparece na página:
-   * - destaque: faixa verde de ponta a ponta
+   * - destaque: faixa verde de ponta a ponta, com a imagem à direita
    * - comparacao: lado a lado com outro serviço
-   * - fluxo: ilustração larga, em sequência
+   * - alternado: fundo claro, com a imagem à esquerda
    * - simples: só texto. Use este ao incluir um serviço novo.
    */
-  formato: 'destaque' | 'comparacao' | 'fluxo' | 'simples';
-  ilustracao?: 'sistema' | 'landing' | 'site' | 'automacao';
+  formato: 'destaque' | 'comparacao' | 'alternado' | 'simples';
+  imagem?: NomeImagem;
   textos: Record<Idioma, TextosServico>;
 }
 
@@ -49,7 +52,7 @@ export const servicos: Servico[] = [
   {
     id: 'sistemas',
     formato: 'destaque',
-    ilustracao: 'sistema',
+    imagem: 'sistemas',
     textos: {
       'pt-BR': {
         nome: 'Sistemas',
@@ -65,7 +68,7 @@ export const servicos: Servico[] = [
   {
     id: 'landing-pages',
     formato: 'comparacao',
-    ilustracao: 'landing',
+    imagem: 'landing-pages',
     textos: {
       'pt-BR': {
         nome: 'Landing pages',
@@ -81,7 +84,7 @@ export const servicos: Servico[] = [
   {
     id: 'sites',
     formato: 'comparacao',
-    ilustracao: 'site',
+    imagem: 'sites',
     textos: {
       'pt-BR': {
         nome: 'Sites',
@@ -96,8 +99,8 @@ export const servicos: Servico[] = [
   },
   {
     id: 'automacoes',
-    formato: 'fluxo',
-    ilustracao: 'automacao',
+    formato: 'alternado',
+    imagem: 'automacoes',
     textos: {
       'pt-BR': {
         nome: 'Automações',

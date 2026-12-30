@@ -1,10 +1,7 @@
 ---
 import { servicos } from '../../data/site';
 import type { Idioma, Textos } from '../../textos';
-import FluxoAutomacao from '../ilustracoes/FluxoAutomacao.astro';
-import PaginasLigadas from '../ilustracoes/PaginasLigadas.astro';
-import PaginaUnica from '../ilustracoes/PaginaUnica.astro';
-import TelaSistema from '../ilustracoes/TelaSistema.astro';
+import Imagem from '../Imagem.astro';
 import Servico from '../Servico.astro';
 
 interface Props {
@@ -13,11 +10,15 @@ interface Props {
 }
 
 const { textos, idioma } = Astro.props;
-const { servicos: t, ilustracoes } = textos;
+const { servicos: t, imagens } = textos;
 
 const doFormato = (formato: string) => servicos.filter((servico) => servico.formato === formato);
 const comparados = doFormato('comparacao');
 const simples = doFormato('simples');
+
+const larguraGrande =
+  '(min-width: 76rem) 616px, (min-width: 64rem) 53vw, (min-width: 48rem) calc(100vw - 5rem), calc(100vw - 2.5rem)';
+const larguraMedia = '(min-width: 76rem) 528px, (min-width: 48rem) 44vw, calc(100vw - 2.5rem)';
 ---
 
 <section id="servicos" aria-labelledby="titulo-servicos">
@@ -33,9 +34,11 @@ const simples = doFormato('simples');
   {
     doFormato('destaque').map((servico) => (
       <div id={servico.id} class="fundo-escuro bg-verde">
-        <div class="faixa grid items-center gap-12 py-16 lg:grid-cols-[1fr_1.25fr] lg:gap-16 lg:py-24">
+        <div class="faixa grid items-center gap-12 py-16 lg:grid-cols-[1fr_1.35fr] lg:gap-14 lg:py-24">
           <Servico servico={servico.textos[idioma]} rotuloParaQuem={t.paraQuem} />
-          {servico.ilustracao === 'sistema' && <TelaSistema textos={ilustracoes} />}
+          {servico.imagem && (
+            <Imagem nome={servico.imagem} textos={imagens} tamanhos={larguraGrande} />
+          )}
         </div>
       </div>
     ))
@@ -47,10 +50,14 @@ const simples = doFormato('simples');
         {comparados.map((servico, i) => (
           <>
             <div id={servico.id}>
-              <div class="mb-8 max-w-[30rem]">
-                {servico.ilustracao === 'landing' && <PaginaUnica descricao={ilustracoes.landing} />}
-                {servico.ilustracao === 'site' && <PaginasLigadas descricao={ilustracoes.site} />}
-              </div>
+              {servico.imagem && (
+                <Imagem
+                  nome={servico.imagem}
+                  textos={imagens}
+                  tamanhos={larguraMedia}
+                  class="mb-8"
+                />
+              )}
               <Servico servico={servico.textos[idioma]} rotuloParaQuem={t.paraQuem} />
             </div>
             {i === 0 && (
@@ -66,10 +73,17 @@ const simples = doFormato('simples');
   }
 
   {
-    doFormato('fluxo').map((servico) => (
-      <div id={servico.id} class="faixa grid gap-12 pb-20 lg:pb-28">
+    doFormato('alternado').map((servico) => (
+      <div id={servico.id} class="faixa grid items-center gap-12 pb-20 lg:grid-cols-[1.35fr_1fr] lg:gap-14 lg:pb-28">
         <Servico servico={servico.textos[idioma]} rotuloParaQuem={t.paraQuem} />
-        {servico.ilustracao === 'automacao' && <FluxoAutomacao textos={ilustracoes} />}
+        {servico.imagem && (
+          <Imagem
+            nome={servico.imagem}
+            textos={imagens}
+            tamanhos={larguraGrande}
+            class="lg:order-first"
+          />
+        )}
       </div>
     ))
   }

@@ -8,7 +8,7 @@ Landing page de uma empresa que desenvolve sistemas, sites, landing pages e auto
 
 - Feito com [Astro](https://astro.build), TypeScript e Tailwind CSS.
 - Página estática, com JavaScript só para fechar o menu no celular.
-- Ilustrações feitas em código e fontes hospedadas no próprio projeto.
+- Imagens em WebP, com vários tamanhos, e fontes hospedadas no próprio projeto. As telas mostradas nas imagens são ilustrativas.
 - Textos separados dos componentes, para permitir outros idiomas.
 - Navegação por teclado, contraste conferido e respeito a quem desativa animações.
 - Desenvolvido com a ajuda do Claude, da Anthropic.
@@ -35,7 +35,7 @@ Com o `npm run dev` ligado, a página se atualiza sozinha quando você salva um 
 
 ### Incluir um serviço
 
-Em `src/data/site.ts`, copie um serviço da lista, cole no final e troque os textos. Use um `id` novo, `formato: 'simples'` e apague a linha `ilustracao`. Ele aparece depois dos outros serviços.
+Em `src/data/site.ts`, copie um serviço da lista, cole no final e troque os textos. Use um `id` novo, `formato: 'simples'` e apague a linha `imagem`. Ele aparece depois dos outros serviços.
 
 ### Incluir uma rede social
 

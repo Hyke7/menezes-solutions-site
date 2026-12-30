@@ -1,0 +1,40 @@
+---
+// Imagem com cantos arredondados e legenda.
+// O Astro gera vários tamanhos em WebP, e o navegador baixa só o que cabe na tela.
+import { Image } from 'astro:assets';
+import automacoes from '../assets/imagens/automacoes.webp';
+import hero from '../assets/imagens/hero-menezes.webp';
+import landingPages from '../assets/imagens/landing-pages.webp';
+import sistemas from '../assets/imagens/sistemas.webp';
+import sites from '../assets/imagens/sites.webp';
+import type { NomeImagem } from '../data/site';
+import type { Textos } from '../textos';
+
+interface Props {
+  nome: NomeImagem | 'hero';
+  textos: Textos['imagens'];
+  /** Largura da imagem em cada tamanho de tela, para o navegador escolher o arquivo. */
+  tamanhos: string;
+  /** Use só na imagem do topo: ela carrega antes das outras. */
+  prioridade?: boolean;
+  class?: string;
+}
+
+const arquivos = { hero, sistemas, 'landing-pages': landingPages, sites, automacoes };
+const { nome, textos, tamanhos, prioridade = false, class: classe } = Astro.props;
+---
+
+<figure class={classe}>
+  <Image
+    src={arquivos[nome]}
+    alt={textos.descricoes[nome]}
+    widths={[400, 640, 800, 1080, 1536]}
+    sizes={tamanhos}
+    quality={82}
+    loading={prioridade ? 'eager' : 'lazy'}
+    fetchpriority={prioridade ? 'high' : 'auto'}
+    decoding="async"
+    class="h-auto w-full rounded-2xl shadow-[0_18px_40px_-24px_rgb(20_33_61/0.35)]"
+  />
+  <figcaption class="mt-3 text-[0.9375rem]">{textos.legenda}</figcaption>
+</figure>
